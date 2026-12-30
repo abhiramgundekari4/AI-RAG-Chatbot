@@ -317,7 +317,8 @@ def file_meta_text(info):
     parts = [info["type"]]
     if info["pages"] is not None:
         parts.append(f"{info['pages']}p")
-    parts.append(f"{len(info['chunks'])} chunks")
+    n_chunks = len(info["chunks"])
+    parts.append(f"{n_chunks} {'chunk' if n_chunks == 1 else 'chunks'}")
     return " · ".join(parts)
 
 
@@ -379,7 +380,13 @@ with st.sidebar:
 
     if file_names:
         total_chunks = sum(len(info["chunks"]) for info in st.session_state.files.values())
-        st.caption(f"{len(file_names)} file(s) · {total_chunks} chunks · {st.session_state.total_questions} Qs")
+        n_files = len(file_names)
+        n_qs = st.session_state.total_questions
+        st.caption(
+            f"{n_files} {'file' if n_files == 1 else 'files'} · "
+            f"{total_chunks} {'chunk' if total_chunks == 1 else 'chunks'} · "
+            f"{n_qs} {'Q' if n_qs == 1 else 'Qs'}"
+        )
 
         col1, col2 = st.columns(2)
         with col1:
@@ -441,7 +448,8 @@ if not st.session_state.files:
     st.caption("Drop a single file for Q&A, bullet points, or flashcards — or two+ files to compare them.")
 
     if uploaded:
-        with st.spinner(f"Indexing {len(uploaded)} file(s)..."):
+        n_up = len(uploaded)
+        with st.spinner(f"Indexing {n_up} {'file' if n_up == 1 else 'files'}..."):
             added, _, errors = ingest_files(uploaded, api_key, selected_model)
         for err in errors:
             st.error(err)
