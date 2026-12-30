@@ -22,7 +22,7 @@ from doc_utils import (
 load_dotenv()
 
 st.set_page_config(
-    page_title="DocDesk",
+    page_title="DocKit",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -32,7 +32,7 @@ st.markdown(
     <style>
     .block-container {
         max-width: 900px;
-        padding-top: 1.75rem;
+        padding-top: 2.75rem;
         padding-bottom: 3rem;
     }
     .header-row {
@@ -43,16 +43,17 @@ st.markdown(
         margin-bottom: 0.2rem;
     }
     .app-title {
-        font-size: 1.85rem;
+        font-size: 2.25rem;
         font-weight: 700;
-        letter-spacing: -0.025em;
+        letter-spacing: -0.03em;
+        color: #f0f6fc;
         margin: 0;
-        line-height: 1.2;
+        line-height: 1.15;
     }
     .app-subtitle {
-        color: #8b949e;
-        font-size: 0.94rem;
-        margin: 0.15rem 0 1.25rem 0;
+        color: #9ca3af;
+        font-size: 0.98rem;
+        margin: 0.3rem 0 1.4rem 0;
     }
     .file-chips {
         display: flex;
@@ -326,7 +327,7 @@ init_state()
 api_key = get_groq_api_key()
 
 with st.sidebar:
-    st.markdown("### DocDesk")
+    st.markdown("### DocKit")
     file_names = list(st.session_state.files.keys())
 
     if file_names:
@@ -424,7 +425,7 @@ with st.sidebar:
     )
 
 # Main header
-st.markdown('<div class="app-title">DocDesk</div>', unsafe_allow_html=True)
+st.markdown('<div class="app-title">DocKit</div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="app-subtitle">Read, summarize, make flashcards, and compare PDFs or text notes.</div>',
     unsafe_allow_html=True,

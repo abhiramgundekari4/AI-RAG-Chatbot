@@ -1,4 +1,4 @@
-# DocDesk
+# DocKit
 
 A Streamlit workspace for reading, summarizing, studying, and comparing PDF, TXT, and Markdown files using Retrieval-Augmented Generation (RAG).
 
